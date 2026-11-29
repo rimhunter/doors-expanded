@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+fail=0
+for f in "$@"; do
+  for pattern in '/home/' '/Users/' '[A-Za-z]:\\' '/\x00h\x00o\x00m\x00e\x00/' '\x00/\x00U\x00s\x00e\x00r\x00s\x00/'; do
+    status=0
+    hit="$(LC_ALL=C grep -aoP "$pattern.{0,40}" "$f" | head -c 120 | tr -d '\000')" || status=$?
+    case "$status" in
+      0) echo "FAIL $f embeds a local path: $hit"; fail=1 ;;
+      1) ;;
+      *) echo "FAIL searching $f (grep exit $status)"; exit 1 ;;
+    esac
+  done
+done
+exit "$fail"

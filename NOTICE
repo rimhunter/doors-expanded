@@ -1,0 +1,26 @@
+Doors Expanded (rimhunter)
+Modifications Copyright 2026 rimhunter
+
+This product includes software, art, sound and translations from "Doors Expanded" by jecrell
+(https://github.com/jecrell/DoorsExpanded, branch master, commit 5bb1575, 2024-04-20). The
+repository's LICENSE is the MIT License, "Copyright (c) 2020 jecrell", and this repository's
+LICENSE is the original file, unchanged. No texture, sound or translation file has a license of its own. The MIT License of the repository as a
+whole is the only license text there; whether it covers art, sound and translations that others
+contributed is a legal reading nobody has settled (README.md lists each file).
+
+lbmaian rewrote the mod for RimWorld 1.1 to 1.4 and is credited as an author of the original.
+InsanityPrelude added the 1x1 blast door art. Commits under the name Matthew Walls are jecrell's: the original's history uses both names, and jecrell owns the repository.
+
+Translations, from the original: Chinese (Simplified) by Juijote, French by qux, Korean by MarinHigh, Polish by sma342, Portuguese (Brazil) by Freewayz, Russian by kr33man and Spanish by Crusader (each has a credit file in the original); German by Erdnussbrot and Japanese by Proxyer (named in the original's changelog; no credit file); Portuguese by Freewayz (named on the original's Workshop page; no credit file).
+
+Portions of the materials used to create this content / mod are trademarks and / or copyrighted
+works of Ludeon Studios Inc. All rights reserved by Ludeon. This content / mod is not official
+and is not endorsed by Ludeon.
+
+Changes
+
+- 2026-11-27: the first commit of this repository is jecrell's source at 5bb1575, without the game's own code and art, the DLLs and the pre-1.5 folders.
+- 2026-11-27: the mod builds for RimWorld 1.6 and 1.7 from one source; Harmony patches 1, 2 and 7 are replaced and the other four kept.
+- 2026-11-27: new identity: the name Doors Expanded (rimhunter), the package id rimhunter.doorsexpanded, version 1.6.0.0, and a new preview image.
+
+see CHANGELOG.md for the full list.

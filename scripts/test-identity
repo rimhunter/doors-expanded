@@ -1,0 +1,298 @@
+#!/usr/bin/env bash
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$here"
+for v in 1.6 1.7; do
+  [ -f "$v/Assemblies/DoorsExpanded.dll" ] || { echo "build both versions first (dotnet build Build.proj): $v/Assemblies/DoorsExpanded.dll is missing" >&2; exit 4; }
+done
+git rev-parse -q --verify original-1.5 >/dev/null || { echo "tag original-1.5 (jecrell's source at 5bb1575d420b374d305165541afeb8d6b3fd0527, 2024-04-20) is missing; fetch tags" >&2; exit 4; }
+fail=0
+check() {
+  local out
+  if out="$("${@:2}" 2>&1)"; then echo "PASS $1"; else echo "FAIL $1"; [ -z "$out" ] || printf '%s\n' "$out" | sed 's/^/    /'; fail=1; fi
+}
+upstream() { git show "original-1.5:$1"; }
+ORIGINAL_ID=1316188771
+
+about_ok() {
+  python3 -I - About/About.xml <<'PY'
+import sys, xml.etree.ElementTree as ET
+r = ET.parse(sys.argv[1]).getroot()
+t = lambda p: r.findtext(p)
+assert t("name") == "Doors Expanded (rimhunter)", t("name")
+assert t("name").lower() not in ("doors expanded", "doors expanded [deprecated]", "doors expanded continued", "deco: doors expanded continued overhaul"), "name collides with an existing Workshop title"
+assert t("packageId") == "rimhunter.doorsexpanded", t("packageId")
+assert t("packageId").startswith("rimhunter."), "packageId is not under rimhunter."
+assert [a.strip().lower() for a in t("author").split(",")] == ["jecrell", "lbmaian", "rimhunter"], t("author")
+assert t("url") == "https://github.com/rimhunter/doors-expanded", t("url")
+assert t("modVersion") == "1.6.0.0", t("modVersion")
+assert [e.text for e in r.findall("supportedVersions/li")] == ["1.6", "1.7"], "supportedVersions must be exactly 1.6 and 1.7"
+deps = [e.findtext("packageId") for e in r.findall("modDependencies/li")]
+assert deps == ["brrainz.harmony"], "Harmony must stay the one declared dependency, got %s" % deps
+ids = sorted(e.text.strip().lower() for e in r.findall("incompatibleWith/li"))
+assert ids == ["cheatereater.deco", "jecrell.doorsexpanded"], "incompatibleWith must list the original (also the Continued mod) and DECO, got %s" % ids
+desc = t("description")
+for need in ("continuation", "jecrell", "lbmaian", "MIT", "no ownership", "https://github.com/rimhunter/doors-expanded", "translators"):
+    assert need in desc, "the About description does not mention " + need
+assert "donation" in desc.lower(), "the About description does not say the mod takes no donations"
+import re
+urls = set(re.findall(r"https?://[^\s<>\"]+", desc))
+assert urls == {"https://github.com/rimhunter/doors-expanded"}, "the About description carries URLs other than the repository: %s" % sorted(urls)
+sys.path.insert(0, "scripts")
+import identity_phrases as ph
+assert " ".join(ph.PHRASES["translations"].split()) in " ".join(desc.split()), "the About description does not carry the translator credits as written"
+PY
+}
+version_ok() {
+  python3 -I - <<'PY'
+import re, xml.etree.ElementTree as ET
+about = ET.parse("About/About.xml").getroot().findtext("modVersion")
+proj = open("Source/ProjectHeron.csproj", encoding="utf-8").read()
+m = re.search(r"<Version>([^<]+)</Version>", proj)
+assert m, "the csproj sets no <Version>"
+assert m.group(1) == about, "csproj Version %s does not match About.xml modVersion %s" % (m.group(1), about)
+assert "AssemblyVersion" not in proj and "FileVersion" not in proj, "set only <Version>"
+PY
+}
+notice_ok() {
+  python3 -I - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+import identity_phrases as ph
+norm = lambda t: " ".join(t.split())
+n = open("NOTICE", encoding="utf-8").read()
+for need in ("jecrell", "lbmaian", "MIT License", "Copyright (c) 2020 jecrell", "LICENSE", "CHANGELOG.md", "Changes", "2026-11-27", "InsanityPrelude", "Ludeon Studios"):
+    assert need in n, "NOTICE does not mention " + need
+for key in ("walls", "translations", "license", "pointer"):
+    assert norm(ph.PHRASES[key]) in norm(n), "NOTICE does not carry the %s sentence as written" % key
+assert "licensed under the MIT" not in n, "NOTICE says the art is licensed under the MIT License; say the repository's LICENSE is MIT"
+changes = n.split("Changes", 1)[1]
+dated = [l for l in changes.split("\n") if l.strip().startswith("- 2026-")]
+assert len(dated) >= 3, "NOTICE Changes lists %d dated entries, need at least 3" % len(dated)
+assert norm(changes).rstrip().endswith(ph.PHRASES["pointer"] + "."), "NOTICE Changes does not end with the pointer to CHANGELOG.md"
+c = open("CHANGELOG.md", encoding="utf-8").read()
+assert ph.PHRASES["pointer"] in c, "CHANGELOG.md does not carry the pointer text that NOTICE ends with"
+PY
+}
+art_ok() {
+  local tmp rc=0; tmp="$(mktemp -d)"
+  python3 -I scripts/make-art "$tmp/Preview.png" || rc=1
+  if [ $rc = 0 ]; then
+    python3 -I - "$tmp/Preview.png" About/Preview.png <<'PY' || rc=1
+import sys
+from PIL import Image, ImageChops
+new, old = (Image.open(p).convert("RGB") for p in sys.argv[1:3])
+assert new.size == old.size, "size differs"
+top = (0, 0, new.width, 390)
+assert ImageChops.difference(new.crop(top), old.crop(top)).getbbox() is None, "About/Preview.png differs from scripts/make-art above the title band"
+band = ImageChops.difference(new.crop((0, 390, new.width, new.height)), old.crop((0, 390, old.width, old.height)))
+px = list(band.getdata())
+mean = sum(sum(p) for p in px) / (3 * len(px))
+assert mean < 3, "About/Preview.png differs from scripts/make-art in the title band (mean difference %.2f)" % mean
+PY
+  fi
+  rm -rf "$tmp"
+  return $rc
+}
+runner_const_ok() {
+  python3 -I - <<'PY'
+import re, xml.etree.ElementTree as ET
+about = ET.parse("About/About.xml").getroot().findtext("packageId")
+src = open("TestRunner/Source/Scenarios/ModLoads.cs", encoding="utf-8").read()
+m = re.search(r'const string PackageId = "([^"]+)";', src)
+assert m, "ModLoads.cs has no PackageId constant"
+assert m.group(1) == about, "ModLoads.cs PackageId %s is not About.xml's %s" % (m.group(1), about)
+PY
+}
+preview_ok() {
+  python3 -I - <<'PY'
+import hashlib, struct, subprocess
+def git(*a): return subprocess.run(["git", *a], check=True, capture_output=True).stdout
+mine = open("About/Preview.png", "rb").read()
+assert mine[:8] == b"\x89PNG\r\n\x1a\n", "About/Preview.png is not a PNG"
+orig = [p for p in git("ls-tree", "-r", "--name-only", "original-1.5", "About").decode().split("\n") if p.lower().endswith((".png", ".jpg", ".jpeg"))]
+assert orig, "the original ships no preview image in About"
+bad = {hashlib.sha256(git("show", "original-1.5:" + p)).hexdigest() for p in orig}
+files = git("ls-files", "--cached", "--others", "--exclude-standard").decode().split("\n")
+for f in files:
+    if f and not f.startswith("TestRunner/shared") and f.lower().endswith((".png", ".jpg", ".jpeg")):
+        assert hashlib.sha256(open(f, "rb").read()).hexdigest() not in bad, "an original preview image is in the tree at " + f
+extra = [f for f in files if f.startswith("About/") and f.lower().endswith((".png", ".jpg", ".jpeg")) and f != "About/Preview.png"]
+assert not extra, "About holds preview images other than the generated one: %s" % extra
+w, h = struct.unpack(">II", mine[16:24])
+assert (w, h) == (1024, 576), "preview is %dx%d, not 1024x576" % (w, h)
+PY
+}
+workshop_ok() {
+  python3 -I - <<'PY'
+import re
+raw = open("WORKSHOP.md", encoding="utf-8").read()
+head, sep, body = raw.partition("\n---\n")
+assert sep, "WORKSHOP.md has no --- line separating the notes from the BBCode"
+visible = re.sub(r"\[noparse\].*?\[/noparse\]", "", body, flags=re.S)
+stack = []
+for m in re.finditer(r"\[(/?)([a-z0-9*]+)(?:=[^\]]*)?\]", visible):
+    close, tag = m.group(1) == "/", m.group(2)
+    if tag == "*":
+        assert stack and stack[-1] == "list", "[*] outside a [list]"
+        continue
+    assert tag in ("h1", "h2", "h3", "b", "i", "u", "list", "url", "quote", "code"), "unknown BBCode tag [%s]" % tag
+    if close:
+        assert stack and stack[-1] == tag, "unbalanced [/%s]" % tag
+        stack.pop()
+    else:
+        stack.append(tag)
+assert not stack, "unclosed BBCode tags: %s" % stack
+assert not [l for l in body.split("\n") if l.startswith("#")], "Markdown heading in the BBCode body"
+assert not re.search(r"^\s*[-*] ", body, re.M), "Markdown bullet in the BBCode body"
+assert not re.search(r"\]\(http", body), "Markdown link in the BBCode body"
+assert body.lstrip().startswith("[h1]Doors Expanded (rimhunter)[/h1]")
+low = body.lower()
+for need in ("continuation", "jecrell", "lbmaian", "Juijote", "qux", "Erdnussbrot", "Proxyer", "MarinHigh", "sma342", "Freewayz", "kr33man", "Crusader",
+             "MIT License", "claims no ownership", "handed back", "taken down", "accepts no donations", "Unsubscribe from these first",
+             "https://github.com/rimhunter/doors-expanded/issues", "Think you found a bug?", "Ludeon Studios", "1.6 and 1.7"):
+    assert need.lower() in low, "WORKSHOP.md does not mention: " + need
+known = {"1316188771": "jecrell.doorsexpanded", "3532342422": "jecrell.doorsexpanded", "3743335462": "cheatereater.deco", "2195733555": "jecrell.doorsexpanded"}
+for wid, pkg in known.items():
+    assert wid in body, "the unsubscribe list does not name Workshop id " + wid
+    assert pkg in low, "the unsubscribe list does not name package " + pkg
+ids = set(re.findall(r"filedetails/\?id=([0-9]+)", raw)) | set(re.findall(r"Workshop id ([0-9]+)", raw))
+assert ids == set(known), "WORKSHOP.md names Workshop ids %s, expected exactly %s" % (sorted(ids), sorted(known))
+assert "PublishedFileId" in head
+import sys
+sys.path.insert(0, "scripts")
+import identity_phrases as ph
+norm = lambda t: " ".join(t.split())
+for key in ("walls", "translations"):
+    assert norm(ph.PHRASES[key]) in norm(body), "WORKSHOP.md does not carry the %s sentence as written" % key
+for gone in ("from one subscription", "keep working", "Remote button art"):
+    assert gone not in body, "WORKSHOP.md still says: " + gone
+for need in ("on 1.7.5021 every scenario passed", "On 1.6.4871 the load check, each door family", "the 1.6 sweeps, translations and expansion launches were not run", "Saves made with the original have not been tested", "Doors Expanded (Dev)"):
+    assert need in body, "WORKSHOP.md does not say: " + need
+PY
+}
+readme_ok() {
+  python3 -I - <<'PY'
+r = open("README.md", encoding="utf-8").read()
+assert r.startswith("# Doors Expanded (rimhunter)")
+import re, subprocess, sys, os
+sys.path.insert(0, "scripts")
+import identity_phrases as ph
+norm = lambda t: " ".join(t.split())
+for key in ("walls", "translations", "license"):
+    assert norm(ph.PHRASES[key]) in norm(r), "README.md does not carry the %s sentence as written" % key
+files = subprocess.run(["git", "ls-files"], check=True, capture_output=True).stdout.decode().split("\n")
+pngs = [f for f in files if f.startswith("Textures/") and f.endswith(".png")]
+oggs = sorted(os.path.basename(f) for f in files if f.startswith("Sounds/") and f.endswith(".ogg"))
+m = re.search(r"`Textures/`, ([0-9]+) PNG", r)
+assert m and int(m.group(1)) == len(pngs), "README says %s textures, the tree has %d" % (m and m.group(1), len(pngs))
+m = re.search(r"`Sounds/`, ([0-9]+) OGG", r)
+assert m and int(m.group(1)) == len(oggs), "README says %s sounds, the tree has %d" % (m and m.group(1), len(oggs))
+for name in oggs:
+    assert "`%s`" % name in r, "README does not name the sound file " + name
+named = set(re.findall(r"`([A-Za-z]+\.ogg)`", r))
+assert named == set(oggs), "README names sound files that are not in the tree: %s" % sorted(named - set(oggs))
+for need in ("jecrell", "lbmaian", "MIT License", "claims no ownership", "https://github.com/rimhunter/doors-expanded/issues", "no donations", "Ludeon Studios", "CHANGELOG.md",
+             "2195733555", "InsanityPrelude", "Juijote", "Erdnussbrot", "Proxyer", "Freewayz", "BlastDoorSingleUI.png", "CurtainOpen.ogg", "JailDoorClose.ogg", "Commissioned by CMDR Toss Antilles"):
+    assert need in r, "README.md does not mention " + need
+PY
+}
+license_unchanged() { upstream LICENSE | cmp - LICENSE; }
+changelog_ok() {
+  python3 -I - <<'PY'
+import re
+c = open("CHANGELOG.md", encoding="utf-8").read()
+assert "5bb1575" in c and "original-1.5" in c
+assert re.search(r"^## (Unreleased|[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)? \([0-9]{4}-[0-9]{2}-[0-9]{2}\))", c, re.M)
+import xml.etree.ElementTree as ET
+version = ET.parse("About/About.xml").getroot().findtext("modVersion")
+assert re.search(r"^## %s \([0-9]{4}-[0-9]{2}-[0-9]{2}\)$" % re.escape(version), c, re.M), "CHANGELOG has no dated release section for version " + version
+lines = [l for l in c.split("\n") if l.startswith("- ")]
+assert lines and all(re.match(r"- [0-9]{4}-[0-9]{2}-[0-9]{2}: ", l) for l in lines), "a change line has no date"
+low = c.lower()
+for need in ("compile fix", "1.6", "1.7", "krafs.rimworld.ref", "lib.harmony", "loadfolders", "supportedversions"):
+    assert need in low, "CHANGELOG does not list: " + need
+PY
+}
+names_ok() {
+  python3 -I - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+import original_names as n
+with open(n.NAMES_FILE, encoding="utf-8") as f:
+    entries = n.parse_names(f.read())
+missing = n.problems(n.load_tree("."), entries)
+assert not missing, "%d name(s) of the original are missing:\n" % len(missing) + "\n".join(missing)
+PY
+}
+names_logic_ok() { python3 -I scripts/test-original-names 2>&1 | tail -3; [ "${PIPESTATUS[0]}" = 0 ]; }
+no_game_code_ok() {
+  python3 -I - <<'PY'
+import os, sys
+sys.path.insert(0, "scripts")
+import original_names as n
+hits = n.files_with_game_code_header(n.tracked_text_files("."))
+assert not hits, "a file carries the game's own Building_Door header: %s" % hits
+for gone in ("Source/Building_Door_Reference", "RW1.3_migration_notes.txt", "PhotoshopFiles", "Languages/!NOTE - this folder is for 1.0 only"):
+    assert not os.path.exists(gone), gone + " must not be in the tree"
+for art in ("Autodoor_Mover", "Autodoor_MenuIcon", "DoorSimple_Mover", "DoorSimple_MenuIcon", "Door_Blueprint"):
+    path = "Textures/Things/Building/Door/%s.png" % art
+    assert not os.path.exists(path), path + " is the game's own art and must not ship"
+PY
+}
+launches_ok() { scripts/test-runner-launches; }
+
+runner_ids_ok() {
+  python3 -I - <<'PY'
+import json, xml.etree.ElementTree as ET
+c = json.load(open("rimhunter-runner.json"))
+about = ET.parse("About/About.xml").getroot().findtext("packageId")
+assert c["packageId"] == about == "rimhunter.doorsexpanded", "rimhunter-runner.json packageId %s, About.xml %s" % (c["packageId"], about)
+r = ET.parse("TestRunner/About/About.xml").getroot()
+assert [e.text for e in r.findall("loadAfter/li")] == [about]
+PY
+}
+package_ok() {
+  local out rc=0; out="$(mktemp -d)"
+  scripts/package --no-build "$out/pkg" >/dev/null || rc=1
+  if [ $rc = 0 ]; then
+    for p in About/About.xml LICENSE CHANGELOG.md NOTICE Source/ProjectHeron.csproj Source/HarmonyPatches.cs Languages/English/Keyed/ProjectHeron_Keys.xml Languages/Russian Textures Sounds Patches; do
+      [ -e "$out/pkg/$p" ] || { echo "missing $p"; rc=1; }
+    done
+  fi
+  rm -rf "$out"
+  return $rc
+}
+no_original_id_ok() {
+  local tracked hits
+  tracked="$( (git ls-files; git ls-files --others --exclude-standard) | grep -v '^TestRunner/shared$' | sort -u)"
+  if [ -e About/PublishedFileId.txt ]; then
+    [ "$(cat About/PublishedFileId.txt)" != "$ORIGINAL_ID" ] || { echo "About/PublishedFileId.txt holds the original's Workshop id $ORIGINAL_ID"; return 1; }
+  fi
+  hits="$(printf '%s\n' "$tracked" | xargs grep -Il "$ORIGINAL_ID" 2>/dev/null | grep -vE '^(CHANGELOG.md|NOTICE|WORKSHOP.md|README.md|scripts/package|scripts/test-identity)$')"
+  [ -z "$hits" ] || { echo "the original's Workshop id $ORIGINAL_ID appears in: $hits"; return 1; }
+}
+tree_clean() {
+  [ ! -e Source/Lib ] && [ -z "$(git ls-files | grep -E '(^|/)Assembly-CSharp\.dll$')" ] &&
+  [ -z "$(git ls-files -- '*.dll' '*.pdb' '*.exe')" ]
+}
+
+check "About.xml identity, version, credit, dependency and incompatibleWith" about_ok
+check "csproj version equals About.xml" version_ok
+check "NOTICE names the authors, the changes by date and the translators" notice_ok
+check "preview image is generated and no original preview is in the tree" preview_ok
+check "preview image equals what scripts/make-art generates" art_ok
+check "load scenario names About.xml's packageId" runner_const_ok
+check "WORKSHOP.md is balanced Steam BBCode with the required content" workshop_ok
+check "README.md credits, licenses and links the bug tracker" readme_ok
+check "LICENSE unchanged from the original" license_unchanged
+check "every name of the original is in the continuation" names_ok
+check "the names check reports a removed name of every kind" names_logic_ok
+check "no game code, no game art, no notes file of the original" no_game_code_ok
+check "CHANGELOG dated, names the original commit, lists the compile fixes and versions" changelog_ok
+check "package folder contents" package_ok
+check "runner config names the mod's packageId" runner_ids_ok
+check "every expansion has a launch of every default scenario except the sweeps and one of the sweeps" launches_ok
+check "no PublishedFileId of the original in the tree" no_original_id_ok
+check "no committed binary or bundled game DLL" tree_clean
+exit $fail

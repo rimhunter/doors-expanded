@@ -1,0 +1,322 @@
+{
+  "worldSeed": "doorsexpanded-runner-world",
+  "packageId": "rimhunter.doorsexpanded",
+  "modAssembly": "DoorsExpanded.dll",
+  "modProject": "Source/ProjectHeron.csproj",
+  "runnerProject": "TestRunner/Source/DoorsExpandedTestRunner.csproj",
+  "runnerPackageId": "rimhunter.doorsexpanded.testrunner",
+  "runnerAssembly": "DoorsExpandedTestRunner.dll",
+  "runnerDir": "TestRunner",
+  "guiPassOnUnity": true,
+  "scenarioDirs": [
+    "TestRunner/Source"
+  ],
+  "extraLaunches": [
+    {
+      "label": "the lever's float menu label in Japanese, a language that puts the label first",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language",
+        "--language",
+        "Japanese (日本語)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in English, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=English"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in ChineseSimplified, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "ChineseSimplified (简体中文)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=ChineseSimplified (简体中文)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in French, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "French (Français)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=French (Français)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in German, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "German (Deutsch)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=German (Deutsch)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Japanese, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Japanese (日本語)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Japanese (日本語)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Korean, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Korean (한국어)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Korean (한국어)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Polish, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Polish (Polski)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Polish (Polski)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Portuguese, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Portuguese (Português)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Portuguese (Português)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in PortugueseBrazilian, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "PortugueseBrazilian (Português Brasileiro)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=PortugueseBrazilian (Português Brasileiro)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Russian, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Russian (Русский)",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Russian (Русский)"
+      ]
+    },
+    {
+      "label": "the door label, lever label, gizmo texts, work giver and job text in Spanish, read from the game against the original's texts",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files",
+        "--language",
+        "Spanish (Español(Castellano))",
+        "--game-env",
+        "RIMHUNTER_EXPECT_LANGUAGE=Spanish (Español(Castellano))"
+      ]
+    },
+    {
+      "label": "every door scenario except the sweeps, with Royalty loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-a-large-door-without-its-end-walls-is-stuck-open,doors-autodoors-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door,doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through,doors-fire-flammability-follows-the-stuff-and-curtains-burn-most,doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door,doors-placement-over-another-building-is-refused-by-the-games-placement-check,doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only,doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu,doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms,doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room,placement-rotating-a-door-that-cannot-face-south-skips-south,remote-a-door-held-open-by-its-own-command-closes-by-its-lever,remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever,remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear,remote-autodoor-opens-and-closes-by-button-and-by-lever,remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever,remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever,remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error,remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language,startup-loads-mod-content-with-no-errors,startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door",
+        "--mod",
+        "ludeon.rimworld.royalty"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 1 of 2), with Royalty loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.royalty"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 2 of 2), with Royalty loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.royalty"
+      ]
+    },
+    {
+      "label": "every door scenario except the sweeps, with Ideology loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-a-large-door-without-its-end-walls-is-stuck-open,doors-autodoors-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door,doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through,doors-fire-flammability-follows-the-stuff-and-curtains-burn-most,doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door,doors-placement-over-another-building-is-refused-by-the-games-placement-check,doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only,doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu,doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms,doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room,placement-rotating-a-door-that-cannot-face-south-skips-south,remote-a-door-held-open-by-its-own-command-closes-by-its-lever,remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever,remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear,remote-autodoor-opens-and-closes-by-button-and-by-lever,remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever,remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever,remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error,remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language,startup-loads-mod-content-with-no-errors,startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door",
+        "--mod",
+        "ludeon.rimworld.ideology"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 1 of 2), with Ideology loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.ideology"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 2 of 2), with Ideology loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.ideology"
+      ]
+    },
+    {
+      "label": "every door scenario except the sweeps, with Biotech loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-a-large-door-without-its-end-walls-is-stuck-open,doors-autodoors-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door,doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through,doors-fire-flammability-follows-the-stuff-and-curtains-burn-most,doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door,doors-placement-over-another-building-is-refused-by-the-games-placement-check,doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only,doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu,doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms,doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room,placement-rotating-a-door-that-cannot-face-south-skips-south,remote-a-door-held-open-by-its-own-command-closes-by-its-lever,remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever,remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear,remote-autodoor-opens-and-closes-by-button-and-by-lever,remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever,remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever,remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error,remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language,startup-loads-mod-content-with-no-errors,startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door",
+        "--mod",
+        "ludeon.rimworld.biotech"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 1 of 2), with Biotech loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.biotech"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 2 of 2), with Biotech loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.biotech"
+      ]
+    },
+    {
+      "label": "every door scenario except the sweeps, with Anomaly loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-a-large-door-without-its-end-walls-is-stuck-open,doors-autodoors-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door,doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through,doors-fire-flammability-follows-the-stuff-and-curtains-burn-most,doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door,doors-placement-over-another-building-is-refused-by-the-games-placement-check,doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only,doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu,doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms,doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room,placement-rotating-a-door-that-cannot-face-south-skips-south,remote-a-door-held-open-by-its-own-command-closes-by-its-lever,remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever,remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear,remote-autodoor-opens-and-closes-by-button-and-by-lever,remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever,remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever,remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error,remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language,startup-loads-mod-content-with-no-errors,startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door",
+        "--mod",
+        "ludeon.rimworld.anomaly"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 1 of 2), with Anomaly loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.anomaly"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 2 of 2), with Anomaly loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.anomaly"
+      ]
+    },
+    {
+      "label": "every door scenario except the sweeps, with Odyssey loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-a-large-door-without-its-end-walls-is-stuck-open,doors-autodoors-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through,doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door,doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through,doors-fire-flammability-follows-the-stuff-and-curtains-burn-most,doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door,doors-placement-over-another-building-is-refused-by-the-games-placement-check,doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only,doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu,doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms,doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room,placement-rotating-a-door-that-cannot-face-south-skips-south,remote-a-door-held-open-by-its-own-command-closes-by-its-lever,remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever,remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear,remote-autodoor-opens-and-closes-by-button-and-by-lever,remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever,remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever,remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever,remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever,remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever,remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error,remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language,startup-loads-mod-content-with-no-errors,startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door",
+        "--mod",
+        "ludeon.rimworld.odyssey"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 1 of 2), with Odyssey loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.odyssey"
+      ]
+    },
+    {
+      "label": "the door sweeps (part 2 of 2), with Odyssey loaded",
+      "command": [
+        "scripts/run-scenarios",
+        "-s",
+        "doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation,doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation",
+        "--mod",
+        "ludeon.rimworld.odyssey"
+      ]
+    },
+    {
+      "label": "saved settings (two launches)",
+      "command": [
+        "scripts/test-saved-settings"
+      ]
+    }
+  ],
+  "stageExclude": [
+    "Source",
+    "Tests",
+    "scripts",
+    "*.proj",
+    "global.json",
+    "LICENSE",
+    ".gitignore",
+    "rimhunter-runner.json"
+  ]
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>rimhunter.doorsexpanded</packageId>
+  <name>Doors Expanded (rimhunter)</name>
+  <author>jecrell, lbmaian, rimhunter</author>
+  <modVersion>1.6.0.0</modVersion>
+  <url>https://github.com/rimhunter/doors-expanded</url>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <incompatibleWith>
+    <li>jecrell.doorsexpanded</li>
+    <li>CheaterEater.DECO</li>
+  </incompatibleWith>
+  <description>Doors Expanded (rimhunter) is a continuation of jecrell's Doors Expanded for RimWorld 1.6 and 1.7, by rimhunter. It is built from jecrell's own source under the MIT License, with credit to lbmaian, who rewrote the mod for later game versions, and to the translators the original credits. rimhunter claims no ownership of the original, and will hand this mod back, or take it down, at jecrell's request. Source and changelog: https://github.com/rimhunter/doors-expanded
+
+Do not run another Doors Expanded build alongside this one: RimWorld's mod list warns when the original, the Doors Expanded Continued mod or DECO is enabled.
+
+Adds new types and sizes of doors to RimWorld and an extensible framework for other mods to add such doors.
+
+Currently included:
+* Doors (2x1, 3x1) - Double/triple sized vanilla doors.
+* Curtains (Tribal) (1x1, 2x1, 3x1) - Fragile, flammable, and made of fabric, these curtains provide fast movement through buildings.
+* Jail Door (1x1) - Stronger door to keep prisoners inside.
+* Gates (2x1) - Stylized doors perfect for meeting pre-industrial needs.
+* Remote Doors (1x1, 2x1, 3x1) - Garage-style doors that can be opened by remote buttons or levers.
+* Blast Doors (1x1, 2x1, 3x2) - Incredibly large and secure doors used to keep greater threats at bay. Also can be opened by remote buttons or levers.
+* Autodoors (2x1, 3x1) - Double/triple sized autodoors. All autodoors (including vanilla 1x1 autodoor) also can be opened by remote buttons or levers.
+
+Commissioned by CMDR Toss Antilles.
+
+Translations, from the original: Chinese (Simplified) by Juijote, French by qux, Korean by MarinHigh, Polish by sma342, Portuguese (Brazil) by Freewayz, Russian by kr33man and Spanish by Crusader (each has a credit file in the original); German by Erdnussbrot and Japanese by Proxyer (named in the original's changelog; no credit file); Portuguese by Freewayz (named on the original's Workshop page; no credit file). The preview image is new, drawn by rimhunter. This mod accepts no donations. If you want to thank someone, thank jecrell.</description>
+</ModMetaData>

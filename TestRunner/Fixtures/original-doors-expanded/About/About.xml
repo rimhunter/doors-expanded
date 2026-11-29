@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>Doors Expanded (stand-in)</name>
+    <author>test fixture</author>
+    <packageId>jecrell.doorsexpanded</packageId>
+    <supportedVersions>
+        <li>1.6</li>
+        <li>1.7</li>
+    </supportedVersions>
+    <description>Test-only stand-in that carries the package id of jecrell's original Doors Expanded. It has no code. Never shipped.</description>
+</ModMetaData>

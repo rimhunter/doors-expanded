@@ -1,0 +1,205 @@
+Verification results, RimWorld 1.6.4871 (Version.txt: 1.6.4871 rev598; the game's own results file reports 1.6.4871 rev600), 2026-11-27.
+
+Every command was run from the repository root with RIMWORLD_GAME_LOCK set, in the foreground, one game at a time. Entries are in the order they were run. The first six ran before guiPassOnUnity was set in rimhunter-runner.json (headless: the float menu scenarios fail on 1.6 for the reason the README gives); the rest ran after. Run folder names are the runner's; it keeps only its newest 15, so older folders are gone and this file is the record.
+
+## Headless, before guiPassOnUnity: load scenarios
+command: scripts/run-scenarios --timeout 290 -s <2 scenarios listed below>
+run folder(s): 20261127-211707-1790929
+duration: 20s
+scenarios: 2 pass, 0 fail
+  PASS startup-loads-mod-content-with-no-errors (104 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (47 ms, 0 ticks)
+
+## Headless, before guiPassOnUnity: standard doors, curtains, jail door
+command: scripts/run-scenarios --timeout 290 -s <2 scenarios listed below>
+run folder(s): 20261127-211732-1795447
+duration: 24s
+scenarios: 2 pass, 0 fail
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (2359 ms, 11085 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (2636 ms, 14502 ticks)
+
+## Headless, before guiPassOnUnity: autodoors
+command: scripts/run-scenarios --timeout 290 -s <4 scenarios listed below>
+run folder(s): 20261127-211756-1800064
+duration: 36s
+scenarios: 1 pass, 3 fail
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (3097 ms, 11106 ticks)
+  FAIL remote-autodoor-opens-and-closes-by-button-and-by-lever (6483 ms, 29378 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for Autodoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (25, 0, 29), hediffs: Scratch, job: Wait_Wander, the map's weather: FoggyRain, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for Autodoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (25, 0, 29), hediffs: Scratch, job: Wait_Wander, the map's weather: FoggyRain, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (5083 ms, 28117 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_AutodoorDouble facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (23, 0, 29), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_AutodoorDouble facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (23, 0, 29), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (5774 ms, 28428 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_AutodoorTriple facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 31), hediffs: Hypothermia, job: Wait_MaintainPosture, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_AutodoorTriple facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 31), hediffs: Hypothermia, job: Wait_MaintainPosture, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+
+## Headless, before guiPassOnUnity: remote garage doors
+command: scripts/run-scenarios --timeout 290 -s <3 scenarios listed below>
+run folder(s): 20261127-211851-1810324
+duration: 41s
+scenarios: 0 pass, 3 fail
+  FAIL remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (6975 ms, 28816 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorRemoteSingle facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (25, 0, 31), hediffs: Gunshot, Stab, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorRemoteSingle facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (25, 0, 31), hediffs: Gunshot, Stab, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (6283 ms, 28407 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorRemoteDouble facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 30), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorRemoteDouble facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 30), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (7689 ms, 28964 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorRemoteTriple facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 31), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorRemoteTriple facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 31), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+
+## Headless, before guiPassOnUnity: blast doors and the 3x2 ring
+command: scripts/run-scenarios --timeout 290 -s <4 scenarios listed below>
+run folder(s): 20261127-211932-1818322
+duration: 46s
+scenarios: 1 pass, 3 fail
+  FAIL remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (8026 ms, 28746 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorBlastSingle facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 31), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorBlastSingle facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 31), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (7324 ms, 29057 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorBlastDoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorBlastDoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (9189 ms, 27774 ticks)
+      - the colonist's first use of the lever (ordered from the float menu) for PH_DoorThickBlastDoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (23, 0, 32), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the colonist's second use of the lever (ordered from the float menu) for PH_DoorThickBlastDoor facing North: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (23, 0, 32), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (2449 ms, 7645 ticks)
+
+## Headless, before guiPassOnUnity: lever and button rules
+command: scripts/run-scenarios --timeout 290 -s <5 scenarios listed below>
+run folder(s): 20261127-212021-1828509
+duration: 25s
+scenarios: 0 pass, 5 fail
+  FAIL remote-a-door-held-open-by-its-own-command-closes-by-its-lever (726 ms, 1221 ticks)
+      - the first use of the lever for PH_DoorRemoteDouble with its own "Hold open" on: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 29), hediffs: SmokeleafAddiction, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the second use of the lever for PH_DoorRemoteDouble with its own "Hold open" turned on before the lever was used: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (24, 0, 29), hediffs: SmokeleafAddiction, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (8 more messages)
+  FAIL remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (432 ms, 814 ticks)
+      - the first use of the lever for the secured PH_DoorRemoteDouble: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: , job: Wait_MaintainPosture, the map's weather: Fog, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the second use of the lever for the secured PH_DoorRemoteDouble: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: , job: Wait_MaintainPosture, the map's weather: Fog, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (7 more messages)
+  FAIL remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (358 ms, 814 ticks)
+      - the first use of the lever for PH_DoorRemoteSingle: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: Asthma, Asthma, Hypothermia, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      - the second use of the lever for PH_DoorRemoteSingle with steel in the doorway: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (26, 0, 29), hediffs: Asthma, Asthma, Hypothermia, job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (3 more messages)
+  FAIL remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (432 ms, 814 ticks)
+      - scenario threw: RimhunterTestRunner.ScenarioFailure: the first use of the lever linked to two doors: the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (17, 0, 36), hediffs: , job: GotoWander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+  FAIL remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (247 ms, 407 ticks)
+      - in English the colonist's float menu on the linked lever should offer "Use door lever"; it offers:
+      - the colonist's float menu on PH_DoorLever has no enabled option "Use door lever"; the options are: ; the colonist at (27, 0, 29), hediffs: , job: Wait_Wander, the map's weather: Clear, conditions: , the remote's power: PH_DoorButton True 80/80, PH_DoorLever True 40/40
+      (1 more messages)
+
+--- guiPassOnUnity set to true in rimhunter-runner.json: every 1.6 launch now opens a window (X11) and runs the scenario from OnGUI ---
+
+## Load scenarios
+command: scripts/run-scenarios --timeout 290 -s <2 scenarios listed below>
+run folder(s): 20261127-212454-1882863
+duration: 14s
+scenarios: 2 pass, 0 fail
+  PASS startup-loads-mod-content-with-no-errors (112 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (62 ms, 0 ticks)
+
+## Standard doors, curtains, jail door
+command: scripts/run-scenarios --timeout 290 -s <2 scenarios listed below>
+run folder(s): 20261127-212407-1873657
+duration: 47s
+scenarios: 2 pass, 0 fail
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (3551 ms, 11198 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (4731 ms, 14546 ticks)
+
+## Autodoors
+command: scripts/run-scenarios --timeout 290 -s <4 scenarios listed below>
+run folder(s): 20261127-212126-1841546
+duration: 55s
+scenarios: 4 pass, 0 fail
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (2844 ms, 11087 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (10168 ms, 41833 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (10885 ms, 40909 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (10037 ms, 41538 ticks)
+
+## Remote garage doors with button and lever
+command: scripts/run-scenarios --timeout 290 -s <3 scenarios listed below>
+run folder(s): 20261127-212220-1852362
+duration: 43s
+scenarios: 3 pass, 0 fail
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (8981 ms, 40685 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (9027 ms, 40756 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (8765 ms, 41050 ticks)
+
+## Blast doors with button and lever, and the 3x2 ring
+command: scripts/run-scenarios --timeout 290 -s <4 scenarios listed below>
+run folder(s): 20261127-212308-1861739
+duration: 59s
+scenarios: 4 pass, 0 fail
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (10899 ms, 41665 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (10975 ms, 41182 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (10633 ms, 41223 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (2284 ms, 7696 ticks)
+
+## Lever and button rules
+command: scripts/run-scenarios --timeout 290 -s <5 scenarios listed below>
+run folder(s): 20261127-212058-1836144
+duration: 24s
+scenarios: 5 pass, 0 fail
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (2466 ms, 10751 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (2469 ms, 13463 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (1405 ms, 7328 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (1389 ms, 3997 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (477 ms, 2079 ticks)
+
+## Odyssey gravship and orbit (run-all launch 2)
+command: scripts/run-all --launches 2 --timeout 290
+run folder(s): 20261127-212512-1886168
+duration: 38s
+scenarios: 3 pass, 0 fail
+  PASS gravship-every-door-type-opens-for-a-colonist-on-a-landed-gravship-and-on-the-planet-surface (8892 ms, 31150 ticks)
+  PASS gravship-multi-cell-doors-turn-with-a-landing-gravship-and-leave-no-cell-behind (803 ms, 72 ticks)
+  PASS orbit-a-closed-metal-door-keeps-the-air-of-its-room-and-a-wood-stone-or-cloth-door-lets-it-out (6920 ms, 0 ticks)
+
+## Save in one launch and load in the next (run-all launch 3, two game launches)
+command: scripts/run-all --launches 3 --timeout 290
+run folder(s): 20261127-212548-1893704
+duration: 44s
+scenarios: 2 pass, 0 fail
+  PASS save-every-door-type-and-a-linked-button-and-lever-keep-their-cells-state-and-links-through-save-and-reload [save made] (7532 ms, 8423 ticks)
+  PASS save-every-door-type-and-a-linked-button-and-lever-keep-their-cells-state-and-links-through-save-and-reload (5285 ms, 4970 ticks)
+
+## Windowed, mod list warning (the picture in docs/verification/1.6)
+command: scripts/run-scenarios --windowed --save-screenshots docs/verification/1.6 --stage-mod TestRunner/Fixtures/original-doors-expanded --stage-mod TestRunner/Fixtures/deco-doors-expanded --timeout 290 -s screenshot-mod-list-warns-when-the-original-doors-expanded-or-deco-is-also-enabled
+run folder(s): 20261127-212638-1903123
+duration: 17s
+scenarios: 1 pass, 0 fail
+  PASS screenshot-mod-list-warns-when-the-original-doors-expanded-or-deco-is-also-enabled (1071 ms, 0 ticks)
+
+## Windowed, each door family closed and open (cropped with scripts/crop-door-shots)
+command: scripts/run-scenarios --windowed --save-screenshots <scratch folder> --timeout 290 -s screenshot-each-door-family-closed-and-open
+run folder(s): 20261127-212654-1906504
+duration: 46s
+scenarios: 1 pass, 0 fail
+  PASS screenshot-each-door-family-closed-and-open (23017 ms, 11259 ticks)
+
+## Restored 1.7 game after the switch back
+
+command: scripts/run-scenarios -s startup-loads-mod-content-with-no-errors
+run folder(s): 20261127-212911-1932518
+duration: 17s
+scenarios: 1 pass, 0 fail
+  PASS startup-loads-mod-content-with-no-errors (1732 ms, 0 ticks)
+
+## Scenario lists
+
+load: startup-loads-mod-content-with-no-errors startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door
+standard: doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through
+autodoor: doors-autodoors-occupy-their-cells-and-a-colonist-walks-through remote-autodoor-opens-and-closes-by-button-and-by-lever remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever
+remote: remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever
+blast: remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room
+lever: remote-a-door-held-open-by-its-own-command-closes-by-its-lever remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language

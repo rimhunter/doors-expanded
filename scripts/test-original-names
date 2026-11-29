@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+import os, re, sys, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import original_names as names
+
+
+def real_tree():
+    return names.load_tree(ROOT)
+
+
+def real_entries():
+    with open(os.path.join(ROOT, names.NAMES_FILE), encoding="utf-8") as handle:
+        return names.parse_names(handle.read())
+
+
+def mutate(tree, entry):
+    kind, name = entry
+    token = name.split(".")[-1]
+    if kind == "xmlfield":
+        token = name.split(".")[1]
+    out = {}
+    for path, text in tree.items():
+        if kind == "harmonyid":
+            out[path] = text.replace('"%s"' % name, '"%s_removed"' % name)
+        elif kind == "keyed":
+            out[path] = text.replace("<%s>" % name, "<%s_removed>" % name).replace("</%s>" % name, "</%s_removed>" % name)
+        elif kind in ("xmlfield", "enumvalue", "class", "defclass", "namespace", "savekey"):
+            out[path] = re.sub(r"\b%s\b" % re.escape(token), token + "_removed", text) if path.endswith(".cs") else text
+        else:
+            out[path] = re.sub(r"\b%s\b" % re.escape(name), name + "_removed", text) if path.endswith(".xml") else text
+    return out
+
+
+class OriginalNames(unittest.TestCase):
+    def test_names_file_has_every_line_of_the_research_list(self):
+        entries = real_entries()
+        self.assertEqual(123, len(entries))
+        self.assertEqual(123, len(set(entries)))
+
+    def test_a_line_replaced_by_a_copy_of_another_line_is_an_error(self):
+        with open(os.path.join(ROOT, names.NAMES_FILE), encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        lines[39] = lines[0]
+        with self.assertRaises(ValueError) as caught:
+            names.parse_names("\n".join(lines))
+        self.assertIn("repeats an entry", str(caught.exception))
+
+    def test_every_name_of_the_original_is_in_the_tree(self):
+        self.assertEqual([], names.problems(real_tree(), real_entries()))
+
+    def test_a_removed_name_of_every_entry_is_reported(self):
+        tree = real_tree()
+        entries = real_entries()
+        for entry in entries:
+            missing = names.problems(mutate(tree, entry), [entry])
+            self.assertEqual(1, len(missing), "removing %s %s was not reported: %s" % (entry[0], entry[1], missing))
+            self.assertIn(entry[1], missing[0])
+
+    def test_one_removed_def_is_named_in_the_report(self):
+        tree = real_tree()
+        entries = real_entries()
+        missing = names.problems(mutate(tree, ("ThingDef", "PH_DoorTriple")), entries)
+        self.assertEqual(["missing ThingDef PH_DoorTriple"], missing)
+
+    def test_a_malformed_line_is_an_error(self):
+        with self.assertRaises(ValueError):
+            names.parse_names("ThingDef\n")
+
+    def test_an_unknown_kind_is_an_error(self):
+        with self.assertRaises(ValueError):
+            names.problems({}, [("Mystery", "x")])
+
+    def test_a_game_code_header_is_found_and_a_clean_file_is_not(self):
+        sentence = names.GAME_CODE_HEADER
+        self.assertEqual(["a.cs"], names.files_with_game_code_header({"a.cs": "// " + sentence + "\n", "b.cs": "class B {}"}))
+        self.assertEqual([], names.files_with_game_code_header({"b.cs": "class B {}"}))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

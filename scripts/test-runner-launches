@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Each official expansion has run-all launches of every scenario of the default list except the sweeps, and of the sweeps (in parts).
+Their scenario lists are compared with the scenarios read from the built runner assembly, so a new scenario cannot be left out."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+EXPANSIONS = ["ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech", "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey"]
+
+here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(here)
+cfg = json.load(open("rimhunter-runner.json"))
+# The expansion launches run on the installed 1.7 game. The scenarios are read from the built 1.7 runner assembly with the shared
+# runner's own reader (the one run-scenarios --list uses), so no game install is needed.
+dll = os.path.join(cfg["runnerDir"], "1.7", "Assemblies", cfg["runnerAssembly"])
+if not os.path.isfile(dll):
+    sys.exit("the built runner assembly %s is missing: build first (dotnet build Build.proj)" % dll)
+reader = os.path.join("TestRunner", "shared", "tools", "scenario-catalog.cs")
+if not os.path.isfile(reader):
+    sys.exit("the shared runner's scenario reader %s is missing: git submodule update --init" % reader)
+# The dotnet that DOTNET names, else the one on PATH (the CI container's), else the per-user install the runner uses on this host.
+if os.environ.get("DOTNET"):
+    dotnet = os.environ["DOTNET"]
+    if not os.path.isfile(dotnet):
+        sys.exit("DOTNET names %s, which does not exist" % dotnet)
+else:
+    candidates = [c for c in (shutil.which("dotnet"), os.path.expanduser("~/.dotnet/dotnet")) if c and os.path.isfile(c)]
+    if not candidates:
+        sys.exit("dotnet is neither on PATH nor at ~/.dotnet/dotnet (set DOTNET)")
+    dotnet = candidates[0]
+read = subprocess.run([dotnet, "run", "--file", reader, "--", dll], capture_output=True, text=True,
+                      env=dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1"))
+if read.returncode != 0:
+    sys.exit("reading the scenarios from %s failed (exit %d): %s" % (dll, read.returncode, (read.stdout + read.stderr)[-2000:]))
+catalog = json.loads(read.stdout)
+for a in catalog:
+    if not isinstance(a.get("name"), str) or not a["name"]:
+        sys.exit("a [Scenario] attribute in %s has no name: %s" % (dll, a))
+
+
+# The default list of a 1.7 launch, as run-scenarios builds it: no self-test, no window, no extra or staged mod, no save launch,
+# not limited to 1.6.
+def is_default(a):
+    return (not a.get("SelfTest", False) and not a.get("Windowed", False) and not a.get("Mods") and not a.get("StageMods")
+            and a.get("SaveWithMods") is None and a.get("OnlyOn") in (None, "1.7"))
+
+
+default = {a["name"] for a in catalog if is_default(a)}
+sweeps = {n for n in default if "-sweep-" in n}
+kinds = {"scenarios except the sweeps": default - sweeps, "sweeps": sweeps}
+if not sweeps or not kinds["scenarios except the sweeps"]:
+    sys.exit("the runner lists %d sweeps and %d other default scenarios; expected some of each" % (len(sweeps), len(kinds["scenarios except the sweeps"])))
+
+launches = cfg["extraLaunches"]
+problems = []
+for expansion in EXPANSIONS:
+    mine = [l for l in launches if "command" in l and l["command"][-2:] == ["--mod", expansion]]
+    for kind, expected in kinds.items():
+        found = [l for l in mine if l["label"].startswith("the door sweeps") == (kind == "sweeps")]
+        if not found:
+            problems.append("%s: no launch of the %s" % (expansion, kind))
+            continue
+        names = []
+        for launch in found:
+            command = launch["command"]
+            if command[:2] != ["scripts/run-scenarios", "-s"] or len(command) != 5:
+                problems.append("%s: the launch \"%s\" should be scripts/run-scenarios -s LIST --mod %s, is %s" % (expansion, launch["label"], expansion, command))
+                continue
+            names += command[2].split(",")
+        if len(names) != len(set(names)):
+            problems.append("%s: the launches of the %s name a scenario twice" % (expansion, kind))
+        missing, extra = sorted(expected - set(names)), sorted(set(names) - expected)
+        if missing or extra:
+            problems.append("%s: the launches of the %s lack %s and have extra %s" % (expansion, kind, missing, extra))
+LANGUAGE_SCENARIO = "translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files"
+if LANGUAGE_SCENARIO not in {a["name"] for a in catalog}:
+    problems.append("the runner has no scenario %s" % LANGUAGE_SCENARIO)
+shipped = sorted(d for d in os.listdir("Languages") if os.path.isdir(os.path.join("Languages", d)))
+GAME_LANGUAGES = {
+    "ChineseSimplified": "ChineseSimplified (简体中文)", "French": "French (Français)", "German": "German (Deutsch)",
+    "Japanese": "Japanese (日本語)", "Korean": "Korean (한국어)", "Polish": "Polish (Polski)", "Portuguese": "Portuguese (Português)",
+    "PortugueseBrazilian": "PortugueseBrazilian (Português Brasileiro)", "Russian": "Russian (Русский)",
+    "Spanish": "Spanish (Español(Castellano))", "English": "English",
+}
+ASKED = "RIMHUNTER_EXPECT_LANGUAGE="
+if sorted(GAME_LANGUAGES) != shipped:
+    problems.append("the game language names known to this check are %s; the shipped languages are %s" % (sorted(GAME_LANGUAGES), shipped))
+launched = []
+for launch in launches:
+    command = launch.get("command", [])
+    if command[:3] != ["scripts/run-scenarios", "-s", LANGUAGE_SCENARIO]:
+        continue
+    rest = command[3:]
+    folder = rest[1] if rest[:1] == ["--language"] and len(rest) == 4 else "English" if len(rest) == 2 else None
+    tail = rest[2:] if folder != "English" else rest
+    if folder is None or tail[:1] != ["--game-env"] or len(tail) != 2:
+        problems.append("the launch \"%s\" should be %s [--language FOLDER] --game-env %sFOLDER, is %s" % (launch["label"], LANGUAGE_SCENARIO, ASKED, command))
+        continue
+    if tail[1] != ASKED + folder:
+        problems.append("the launch \"%s\" asks the game for '%s' but tells the scenario to expect '%s'" % (launch["label"], folder, tail[1][len(ASKED):]))
+    if folder not in GAME_LANGUAGES.values():
+        problems.append("the launch \"%s\" asks for '%s', which is not the name of a language the game has: %s" % (launch["label"], folder, sorted(GAME_LANGUAGES.values())))
+        continue
+    launched.append(next(k for k, v in GAME_LANGUAGES.items() if v == folder))
+if sorted(launched) != shipped:
+    problems.append("the language launches of %s are %s; the shipped languages are %s" % (LANGUAGE_SCENARIO, sorted(launched), shipped))
+if problems:
+    sys.exit("\n".join(problems))
+print("each of %d expansions has the %d scenarios except the sweeps and the %d sweeps; each of the %d shipped languages has its own launch of the language scenario" % (len(EXPANSIONS), len(kinds["scenarios except the sweeps"]), len(sweeps), len(shipped)))

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$here"
+out="$(mktemp -d)"
+trap 'rm -rf "$out"' EXIT
+fail=0
+if ! scripts/package --no-build "$out/pkg" >/dev/null; then
+  echo "FAIL package"
+  exit 1
+fi
+for p in About/About.xml About/Preview.png LoadFolders.xml LICENSE NOTICE CHANGELOG.md 1.6/Assemblies/DoorsExpanded.dll 1.7/Assemblies/DoorsExpanded.dll Source/ProjectHeron.csproj Source/Building_DoorExpanded.cs Defs/ThingDef_Building/Heron_Doors.xml Patches/VanillaDoors.xml Languages/English/Keyed/ProjectHeron_Keys.xml Textures/BlankTex.png Sounds/Misc/BlastDoor/BlastDoorOpen.ogg; do
+  if [ ! -f "$out/pkg/$p" ]; then
+    echo "FAIL missing $p"
+    fail=1
+  fi
+done
+for p in WORKSHOP.md README.md TestRunner Tests scripts obj bin .git .gitea .gitmodules rimhunter-runner.json Build.proj global.json Assemblies 1.0 1.1 1.2 1.3 1.4 1.5; do
+  if [ -e "$out/pkg/$p" ]; then
+    echo "FAIL unexpected $p"
+    fail=1
+  fi
+done
+dlls="$(find "$out/pkg" -type f -name '*.dll')"
+while IFS= read -r f; do
+  case "$f" in
+    "") ;;
+    "$out/pkg/1.6/Assemblies/DoorsExpanded.dll" | "$out/pkg/1.7/Assemblies/DoorsExpanded.dll") ;;
+    *) echo "FAIL unexpected $f"; fail=1 ;;
+  esac
+done <<<"$dlls"
+if ! scripts/check-dll-paths "$out/pkg/1.6/Assemblies/DoorsExpanded.dll" "$out/pkg/1.7/Assemblies/DoorsExpanded.dll"; then
+  fail=1
+fi
+grep_status=0
+mentions="$(grep -rIl 'TestRunner\|testrunner' "$out/pkg")" || grep_status=$?
+case "$grep_status" in
+  0) echo "FAIL runner mentioned in package: $mentions"; fail=1 ;;
+  1) ;;
+  *) echo "FAIL searching the package for the runner (grep exit $grep_status)"; exit 1 ;;
+esac
+if [ "$fail" != 0 ]; then
+  exit 1
+fi
+echo "PASS package holds neither the runner nor the tests"

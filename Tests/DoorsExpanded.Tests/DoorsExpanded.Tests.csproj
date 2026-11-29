@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3" Version="4.0.3"/>
+        <PackageReference Include="System.Reflection.MetadataLoadContext" Version="11.0.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="../../Source/FloatMenuLabel.cs" Link="FloatMenuLabel.cs"/>
+        <Compile Include="../../Source/DoorFootprint.cs" Link="DoorFootprint.cs"/>
+    </ItemGroup>
+</Project>

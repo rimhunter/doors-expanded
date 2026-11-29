@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Crop the runner's full-size door screenshots around the door and reduce them to a palette.
+
+Usage: scripts/crop-door-shots SOURCE_DIR DEST_DIR
+SOURCE_DIR holds the full-size PNG files of a run of screenshot-each-door-family-closed-and-open (the run folder's screenshots folder);
+every PNG in it must have the aspect ratio of FRAME; BOX is given for FRAME and is scaled for a larger frame (the 1.6 window is 3840x2400). DEST_DIR receives the cropped copies under the same names. Needs Pillow with libimagequant."""
+import os
+import sys
+
+from PIL import Image
+
+FRAME = (2880, 1800)
+BOX = (1020, 750, 1860, 1100)
+COLORS = 128
+
+
+def main(source, dest):
+    if not os.path.isdir(source):
+        sys.exit("no source folder " + source)
+    names = sorted(n for n in os.listdir(source) if n.endswith(".png"))
+    if not names:
+        sys.exit("no PNG files in " + source)
+    os.makedirs(dest, exist_ok=True)
+    for name in names:
+        image = Image.open(os.path.join(source, name)).convert("RGB")
+        factor = image.size[0] / FRAME[0]
+        if image.size[1] != round(FRAME[1] * factor):
+            sys.exit("%s is %dx%d, expected the aspect ratio of %dx%d" % (name, image.size[0], image.size[1], FRAME[0], FRAME[1]))
+        cropped = image.crop(tuple(round(v * factor) for v in BOX)).quantize(colors=COLORS, method=Image.Quantize.LIBIMAGEQUANT)
+        cropped.save(os.path.join(dest, name), optimize=True)
+        print(name)
+
+
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
+main(sys.argv[1], sys.argv[2])

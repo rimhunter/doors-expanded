@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+import math
+import os
+import sys
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = ("/usr/share/fonts/open-sans/OpenSans-Bold.ttf", "/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf")
+FONT = next((f for f in FONTS if os.path.isfile(f)), None)
+
+GREEN = (0, 158, 115, 255)
+DEEP = (0, 96, 70, 255)
+ORANGE = (230, 159, 0, 255)
+SKY = (86, 180, 233, 255)
+RED = (213, 94, 0, 255)
+INK = (24, 28, 34, 255)
+PAPER = (240, 234, 214, 255)
+STEEL = (200, 206, 214, 255)
+SKIN = (236, 200, 160, 255)
+BARK = (140, 96, 58, 255)
+FUR = (176, 124, 72, 255)
+
+
+class Pen:
+    def __init__(self, w, h, scale):
+        self.s = scale
+        self.im = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.im)
+
+    def _pts(self, pts):
+        return [(x * self.s, y * self.s) for x, y in pts]
+
+    def poly(self, pts, fill, outline=INK, width=2):
+        p = self._pts(pts)
+        self.d.polygon(p, fill=fill)
+        self.d.line(p + [p[0]], fill=outline, width=int(width * self.s), joint="curve")
+
+    def rect(self, x0, y0, x1, y1, fill, outline=INK, width=2):
+        self.d.rectangle([x0 * self.s, y0 * self.s, x1 * self.s, y1 * self.s], fill=fill, outline=outline, width=int(width * self.s))
+
+    def circle(self, cx, cy, r, fill=None, outline=INK, width=2):
+        self.d.ellipse([(cx - r) * self.s, (cy - r) * self.s, (cx + r) * self.s, (cy + r) * self.s], fill=fill, outline=outline, width=int(width * self.s) if outline else 0)
+
+    def ellipse(self, cx, cy, rx, ry, fill, outline=INK, width=2):
+        self.d.ellipse([(cx - rx) * self.s, (cy - ry) * self.s, (cx + rx) * self.s, (cy + ry) * self.s], fill=fill, outline=outline, width=int(width * self.s))
+
+    def line(self, a, b, fill, width):
+        self.d.line(self._pts([a, b]), fill=fill, width=int(width * self.s))
+
+
+
+class Pen:
+    def __init__(self, w, h, scale):
+        self.s = scale
+        self.im = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.im)
+
+    def _pts(self, pts):
+        return [(x * self.s, y * self.s) for x, y in pts]
+
+    def poly(self, pts, fill, outline=INK, width=2):
+        p = self._pts(pts)
+        self.d.polygon(p, fill=fill)
+        self.d.line(p + [p[0]], fill=outline, width=int(width * self.s), joint="curve")
+
+    def rect(self, x0, y0, x1, y1, fill, outline=INK, width=2):
+        self.d.rectangle([x0 * self.s, y0 * self.s, x1 * self.s, y1 * self.s], fill=fill, outline=outline, width=int(width * self.s))
+
+    def circle(self, cx, cy, r, fill=None, outline=INK, width=2):
+        self.d.ellipse([(cx - r) * self.s, (cy - r) * self.s, (cx + r) * self.s, (cy + r) * self.s], fill=fill, outline=outline, width=int(width * self.s) if outline else 0)
+
+    def ellipse(self, cx, cy, rx, ry, fill, outline=INK, width=2):
+        self.d.ellipse([(cx - rx) * self.s, (cy - ry) * self.s, (cx + rx) * self.s, (cy + ry) * self.s], fill=fill, outline=outline, width=int(width * self.s))
+
+    def line(self, a, b, fill, width):
+        self.d.line(self._pts([a, b]), fill=fill, width=int(width * self.s))
+
+
+def frame(p, x0, y0, x1, y1, fill, post=STEEL):
+    p.rect(x0, y0, x1, y1, fill, width=4)
+    p.rect(x0 - 10, y0 - 6, x0 + 6, y1 + 6, post, width=3)
+    p.rect(x1 - 6, y0 - 6, x1 + 10, y1 + 6, post, width=3)
+    p.rect(x0 - 10, y0 - 14, x1 + 10, y0 - 2, post, width=3)
+
+
+def panels(p, x0, y0, x1, y1, n, fill):
+    w = (x1 - x0) / n
+    for i in range(n):
+        p.rect(x0 + i * w + 4, y0 + 6, x0 + (i + 1) * w - 4, y1 - 6, fill, width=3)
+
+
+def door(p, x0, base, w, h, fill, n):
+    frame(p, x0, base - h, x0 + w, base, INK)
+    panels(p, x0, base - h, x0 + w, base, n, fill)
+
+
+def curtain(p, x0, base, w, h):
+    frame(p, x0, base - h, x0 + w, base, INK)
+    folds = 6
+    fw = w / folds
+    for i in range(folds):
+        p.poly([(x0 + i * fw + 3, base - h + 6), (x0 + (i + 1) * fw - 3, base - h + 6), (x0 + (i + 1) * fw - 8, base - 4), (x0 + i * fw + 8, base - 4)], ORANGE if i % 2 else RED, width=3)
+
+
+def blast(p, x0, base, w, h):
+    frame(p, x0, base - h, x0 + w, base, DEEP, post=STEEL)
+    p.rect(x0 + 6, base - h + 6, x0 + w / 2 - 3, base - 6, STEEL, width=3)
+    p.rect(x0 + w / 2 + 3, base - h + 6, x0 + w - 6, base - 6, STEEL, width=3)
+    for i in range(3):
+        y = base - h + 28 + i * (h - 56) / 2
+        p.line((x0 + 14, y), (x0 + w / 2 - 12, y), INK, 5)
+        p.line((x0 + w / 2 + 12, y), (x0 + w - 14, y), INK, 5)
+    p.poly([(x0 + w / 2 - 22, base - h - 20), (x0 + w / 2 + 22, base - h - 20), (x0 + w / 2, base - h - 46)], ORANGE, width=3)
+
+
+def lever(p, cx, base, h):
+    p.rect(cx - 22, base - h * 0.42, cx + 22, base, STEEL, width=4)
+    p.line((cx, base - h * 0.4), (cx + h * 0.16, base - h * 0.72), INK, 9)
+    p.circle(cx + h * 0.16, base - h * 0.74, 12, fill=RED, width=3)
+
+
+def button(p, cx, base, h):
+    p.rect(cx - 18, base - h * 0.5, cx + 18, base, STEEL, width=4)
+    p.circle(cx, base - h * 0.3, 11, fill=SKY, width=3)
+
+
+def preview(out):
+    W, H, S = 1024, 576, 2
+    base = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 255))
+    d = ImageDraw.Draw(base)
+    for y in range(H * S):
+        t = y / (H * S)
+        d.line([(0, y), (W * S, y)], fill=(int(30 + 70 * t), int(40 + 40 * t), int(64 - 10 * t), 255))
+    d.rectangle([0, 384 * S, W * S, H * S], fill=(18, 22, 26, 255))
+    d.line([(0, 384 * S), (W * S, 384 * S)], fill=PAPER, width=3 * S)
+
+    p = Pen(W, H, S)
+    door(p, 40, 378, 70, 150, BARK, 2)
+    door(p, 150, 378, 140, 150, BARK, 4)
+    curtain(p, 340, 378, 130, 150)
+    blast(p, 520, 378, 230, 200)
+    lever(p, 800, 378, 150)
+    button(p, 870, 378, 150)
+    door(p, 920, 378, 70, 150, STEEL, 2)
+    im = Image.alpha_composite(base, p.im)
+
+    d = ImageDraw.Draw(im)
+    title = ImageFont.truetype(FONT, 68 * S)
+    sub = ImageFont.truetype(FONT, 36 * S)
+    for text, font, y, fill in (("Doors Expanded (rimhunter)", title, 410, PAPER), ("for RimWorld 1.6 and 1.7", sub, 508, STEEL)):
+        x = (W * S - d.textlength(text, font=font)) / 2
+        d.text((x + 4 * S, y * S + 4 * S), text, font=font, fill=(0, 0, 0, 255))
+        d.text((x, y * S), text, font=font, fill=fill)
+    im.convert("RGB").resize((W, H), Image.LANCZOS).save(out, optimize=True)
+
+
+if __name__ == "__main__":
+    if FONT is None:
+        sys.exit("make-art: none of the fonts %s exists" % ", ".join(FONTS))
+    if len(sys.argv) > 2:
+        sys.exit("usage: make-art [output.png]")
+    preview(sys.argv[1] if len(sys.argv) == 2 else os.path.join(HERE, "About", "Preview.png"))

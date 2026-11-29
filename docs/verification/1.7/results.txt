@@ -1,0 +1,427 @@
+Verification results, RimWorld 1.7.5021 rev1365 (Version.txt), 2026-11-27.
+
+Every command was run from the repository root with RIMWORLD_GAME_LOCK set, in the foreground, one game at a time. Each entry gives the command, the run folder(s) the runner made (the runner keeps only the newest 15, so older folders are gone), the wall-clock time of the whole command, and the line the runner printed for each scenario: result, name, milliseconds and game ticks.
+
+## Core, the 29 non-sweep scenarios of the default list
+command: scripts/run-scenarios --timeout 290 -s <the 29 scenarios listed below>
+run folder(s): 20261127-203813-1326196
+duration: 51s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (898 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (2734 ms, 11148 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (3164 ms, 14502 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (49 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1226 ms, 11086 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (47 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (95 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (82 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (34 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (59 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (1147 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (544 ms, 7696 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (18 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (970 ms, 10710 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (984 ms, 13666 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (503 ms, 7249 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (2513 ms, 42045 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (2349 ms, 40851 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (2493 ms, 41197 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (2545 ms, 41588 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (2311 ms, 40916 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (2872 ms, 41450 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (2598 ms, 41094 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (2816 ms, 41293 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (2884 ms, 41902 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2282 ms, 4122 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (187 ms, 2064 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1636 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (15 ms, 0 ticks)
+
+## Core, sweeps part 1 (5 sweeps)
+command: scripts/run-scenarios --timeout 290 -s <the 5 scenarios listed below>
+run folder(s): 20261127-203911-1337427
+duration: 43s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (10112 ms, 87746 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (4765 ms, 88491 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (5045 ms, 94729 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (5205 ms, 87378 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (5947 ms, 88352 ticks)
+
+## Core, sweeps part 2 (5 sweeps)
+command: scripts/run-scenarios --timeout 290 -s <the 5 scenarios listed below>
+run folder(s): 20261127-203959-1347062
+duration: 62s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (13345 ms, 87206 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (8342 ms, 88788 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (8543 ms, 87514 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (9179 ms, 86963 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (8971 ms, 87016 ticks)
+
+## run-all launch 1, Anomaly containment
+command: scripts/run-all --launches 1 --timeout 290
+run folder(s): 20261127-204102-1359098
+duration: 15s
+scenarios: 1 pass, 0 fail
+  PASS anomaly-the-thick-blast-door-counts-in-the-containment-strength-of-its-room (2906 ms, 10836 ticks)
+
+## run-all launch 2, Odyssey gravship and orbit
+command: scripts/run-all --launches 2 --timeout 290
+run folder(s): 20261127-204132-1365156
+duration: 25s
+scenarios: 3 pass, 0 fail
+  PASS gravship-every-door-type-opens-for-a-colonist-on-a-landed-gravship-and-on-the-planet-surface (6764 ms, 31145 ticks)
+  PASS gravship-multi-cell-doors-turn-with-a-landing-gravship-and-leave-no-cell-behind (355 ms, 72 ticks)
+  PASS orbit-a-closed-metal-door-keeps-the-air-of-its-room-and-a-wood-stone-or-cloth-door-lets-it-out (2729 ms, 0 ticks)
+
+## run-all launch 3, save in one launch and load in the next
+command: scripts/run-all --launches 3 --timeout 290
+run folder(s): 20261127-204157-1370299
+duration: 33s
+scenarios: 2 pass, 0 fail
+  PASS save-every-door-type-and-a-linked-button-and-lever-keep-their-cells-state-and-links-through-save-and-reload [save made] (6059 ms, 8568 ticks)
+  PASS save-every-door-type-and-a-linked-button-and-lever-keep-their-cells-state-and-links-through-save-and-reload (4713 ms, 5230 ticks)
+
+## run-all launches 4 to 9, Japanese lever label, then English, Chinese (Simplified), French, German, Japanese
+command: scripts/run-all --launches 4-9 --timeout 290
+run folder(s): 20261127-204244-1379913 20261127-204256-1382550 20261127-204308-1384802 20261127-204320-1387262 20261127-204332-1389577 20261127-204343-1391856
+duration: 74s
+scenarios: 6 pass, 0 fail
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (760 ms, 2009 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (424 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (378 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (393 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (405 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (370 ms, 407 ticks)
+
+## run-all launches 10 to 15, Korean, Polish, Portuguese, Portuguese (Brazil), Russian, Spanish
+command: scripts/run-all --launches 10-15 --timeout 290
+run folder(s): 20261127-204357-1394629 20261127-204408-1396817 20261127-204421-1399657 20261127-204433-1402049 20261127-204448-1405204 20261127-204501-1407616
+duration: 77s
+scenarios: 6 pass, 0 fail
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (453 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (335 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (394 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (395 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (374 ms, 407 ticks)
+  PASS translation-booted-language-door-label-and-gizmo-text-come-from-the-language-files (423 ms, 407 ticks)
+
+## run-all launch 16, every door scenario except the sweeps, Royalty loaded
+command: scripts/run-all --launches 16 --timeout 290
+run folder(s): 20261127-204518-1410882
+duration: 45s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (829 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (2515 ms, 11174 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (2690 ms, 14495 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (85 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1351 ms, 11086 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (51 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (207 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (90 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (59 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (59 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (994 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (420 ms, 7630 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (23 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (700 ms, 10813 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (775 ms, 13684 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (395 ms, 7176 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (1987 ms, 41924 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (1697 ms, 41091 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (1594 ms, 41617 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (1613 ms, 41468 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (2053 ms, 41281 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (2009 ms, 41596 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (1894 ms, 40979 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (2027 ms, 41362 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (1955 ms, 41344 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2181 ms, 4009 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (166 ms, 2274 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1639 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (13 ms, 0 ticks)
+
+## run-all launch 17, sweeps part 1, Royalty loaded
+command: scripts/run-all --launches 17 --timeout 290
+run folder(s): 20261127-204603-1419770
+duration: 69s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (14283 ms, 87562 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (9730 ms, 87862 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (10133 ms, 88574 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (10785 ms, 87576 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (10482 ms, 87237 ticks)
+
+## run-all launch 18, sweeps part 2, Royalty loaded
+command: scripts/run-all --launches 18 --timeout 290
+run folder(s): 20261127-204712-1433080
+duration: 51s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (12632 ms, 86772 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (6252 ms, 87326 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (5679 ms, 87554 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (6708 ms, 87287 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (6762 ms, 87446 ticks)
+
+## run-all launch 19, every door scenario except the sweeps, Ideology loaded
+command: scripts/run-all --launches 19 --timeout 290
+run folder(s): 20261127-204806-1443584
+duration: 71s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (1036 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (3382 ms, 11268 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (3832 ms, 14557 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (57 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1560 ms, 11085 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (42 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (92 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (71 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (44 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (49 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (1206 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (622 ms, 7696 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (20 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (1294 ms, 10851 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (1595 ms, 13584 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (761 ms, 7219 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (3972 ms, 41342 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (3739 ms, 41406 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (4197 ms, 41301 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (3914 ms, 41685 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (4042 ms, 42098 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (4532 ms, 41651 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (4393 ms, 41660 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (4046 ms, 40968 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (4169 ms, 41828 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2543 ms, 4236 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (289 ms, 2031 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1640 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (41 ms, 0 ticks)
+
+## run-all launch 20, sweeps part 1, Ideology loaded
+command: scripts/run-all --launches 20 --timeout 290
+run folder(s): 20261127-204916-1457499
+duration: 57s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (12278 ms, 87479 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (7693 ms, 87838 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (8426 ms, 88075 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (7946 ms, 87902 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (8177 ms, 87500 ticks)
+
+## run-all launch 21, sweeps part 2, Ideology loaded
+command: scripts/run-all --launches 21 --timeout 290
+run folder(s): 20261127-205014-1469115
+duration: 51s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (10960 ms, 87126 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (6786 ms, 88724 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (5921 ms, 87267 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (7331 ms, 87046 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (7250 ms, 87103 ticks)
+
+## run-all launch 22, every door scenario except the sweeps, Biotech loaded
+command: scripts/run-all --launches 22 --timeout 290
+run folder(s): 20261127-205105-1479086
+duration: 62s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (876 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (3335 ms, 11162 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (3321 ms, 14502 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (40 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1244 ms, 11086 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (46 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (86 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (59 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (33 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (33 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (1013 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (540 ms, 7635 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (23 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (1061 ms, 10787 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (1262 ms, 13477 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (657 ms, 7133 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (3252 ms, 41338 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (2946 ms, 41048 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (3248 ms, 41546 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (3397 ms, 41129 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (3165 ms, 40565 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (3649 ms, 41195 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (3271 ms, 41803 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (3451 ms, 40800 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (3872 ms, 41110 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2427 ms, 4005 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (211 ms, 2127 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1633 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (15 ms, 0 ticks)
+
+## run-all launch 23, sweeps part 1, Biotech loaded
+command: scripts/run-all --launches 23 --timeout 290
+run folder(s): 20261127-205207-1492217
+duration: 64s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (14390 ms, 87449 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (8170 ms, 87978 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (9289 ms, 88567 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (9642 ms, 87449 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (9162 ms, 87451 ticks)
+
+## run-all launch 24, sweeps part 2, Biotech loaded
+command: scripts/run-all --launches 24 --timeout 290
+run folder(s): 20261127-205311-1505188
+duration: 41s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (10327 ms, 87300 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (4625 ms, 88788 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (4419 ms, 87609 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (4701 ms, 86898 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (5011 ms, 87069 ticks)
+
+## run-all launch 25, every door scenario except the sweeps, Anomaly loaded
+command: scripts/run-all --launches 25 --timeout 290
+run folder(s): 20261127-205357-1514356
+duration: 47s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (820 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (2638 ms, 11149 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (2873 ms, 14502 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (41 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1206 ms, 11078 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (49 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (104 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (85 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (37 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (60 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (849 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (434 ms, 7701 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (26 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (680 ms, 10719 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (1228 ms, 13432 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (403 ms, 7246 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (2016 ms, 41518 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (1721 ms, 40144 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (1747 ms, 42368 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (1924 ms, 41615 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (1910 ms, 41693 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (2318 ms, 41400 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (2353 ms, 41866 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (2297 ms, 41884 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (2218 ms, 41684 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2206 ms, 4178 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (154 ms, 2057 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1631 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (18 ms, 0 ticks)
+
+## run-all launch 26, sweeps part 1, Anomaly loaded
+command: scripts/run-all --launches 26 --timeout 290
+run folder(s): 20261127-205444-1523761
+duration: 42s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (10505 ms, 87569 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (4383 ms, 87981 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (4064 ms, 88387 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (4847 ms, 87257 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (5609 ms, 87510 ticks)
+
+## run-all launch 27, sweeps part 2, Anomaly loaded
+command: scripts/run-all --launches 27 --timeout 290
+run folder(s): 20261127-205529-1532830
+duration: 60s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (13333 ms, 86779 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (8111 ms, 87623 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (7546 ms, 87641 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (8188 ms, 86618 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (8142 ms, 87267 ticks)
+
+## run-all launch 28, every door scenario except the sweeps, Odyssey loaded
+command: scripts/run-all --launches 28 --timeout 290
+run folder(s): 20261127-205628-1544679
+duration: 50s
+scenarios: 29 pass, 0 fail
+  PASS doors-a-large-door-without-its-end-walls-is-stuck-open (923 ms, 2404 ticks)
+  PASS doors-autodoors-occupy-their-cells-and-a-colonist-walks-through (2707 ms, 11149 ticks)
+  PASS doors-curtains-and-jail-door-occupy-their-cells-and-a-colonist-walks-through (3143 ms, 14506 ticks)
+  PASS doors-curtains-open-faster-and-the-jail-door-is-stronger-than-the-games-door (171 ms, 0 ticks)
+  PASS doors-double-and-triple-occupy-their-cells-and-a-colonist-walks-through (1810 ms, 11080 ticks)
+  PASS doors-fire-flammability-follows-the-stuff-and-curtains-burn-most (71 ms, 0 ticks)
+  PASS doors-placement-over-a-wall-and-an-empty-cell-with-both-end-walls-is-accepted-like-the-games-own-large-door (258 ms, 0 ticks)
+  PASS doors-placement-over-another-building-is-refused-by-the-games-placement-check (120 ms, 0 ticks)
+  PASS doors-placing-a-large-door-without-an-end-wall-warns-for-the-games-own-large-door-only (94 ms, 0 ticks)
+  PASS doors-research-projects-and-tab-keep-their-names-and-unlock-the-doors-in-the-build-menu (69 ms, 0 ticks)
+  PASS doors-rooms-closed-with-a-large-door-form-the-rooms-a-one-cell-door-forms (1212 ms, 14472 ticks)
+  PASS doors-the-thick-blast-door-ring-holds-its-six-cells-and-closes-a-room (508 ms, 7701 ticks)
+  PASS placement-rotating-a-door-that-cannot-face-south-skips-south (45 ms, 0 ticks)
+  PASS remote-a-door-held-open-by-its-own-command-closes-by-its-lever (871 ms, 10727 ticks)
+  PASS remote-a-door-secured-remotely-is-forbidden-and-still-opens-and-closes-by-its-lever (1013 ms, 13429 ticks)
+  PASS remote-a-lever-turned-off-while-an-item-blocks-the-doorway-closes-the-door-once-it-is-clear (576 ms, 7128 ticks)
+  PASS remote-autodoor-opens-and-closes-by-button-and-by-lever (2024 ms, 41111 ticks)
+  PASS remote-ph-autodoordouble-opens-and-closes-by-button-and-by-lever (2477 ms, 40993 ticks)
+  PASS remote-ph-autodoortriple-opens-and-closes-by-button-and-by-lever (2240 ms, 42647 ticks)
+  PASS remote-ph-doorblastdoor-opens-and-closes-by-button-and-by-lever (2426 ms, 42281 ticks)
+  PASS remote-ph-doorblastsingle-opens-and-closes-by-button-and-by-lever (2042 ms, 41922 ticks)
+  PASS remote-ph-doorremotedouble-opens-and-closes-by-button-and-by-lever (2457 ms, 41603 ticks)
+  PASS remote-ph-doorremotesingle-opens-and-closes-by-button-and-by-lever (2470 ms, 41323 ticks)
+  PASS remote-ph-doorremotetriple-opens-and-closes-by-button-and-by-lever (2485 ms, 41486 ticks)
+  PASS remote-ph-doorthickblastdoor-opens-and-closes-by-button-and-by-lever (2418 ms, 41661 ticks)
+  PASS remote-removing-a-linked-door-or-remote-leaves-the-rest-working-and-no-error (2213 ms, 4139 ticks)
+  PASS remote-the-float-menu-on-a-linked-lever-reads-use-door-lever-in-the-game-language (153 ms, 2138 ticks)
+  PASS startup-loads-mod-content-with-no-errors (1640 ms, 0 ticks)
+  PASS startup-placement-ghosts-keep-the-door-art-of-a-door-and-the-icon-of-a-vanilla-door (21 ms, 0 ticks)
+
+## run-all launch 29, sweeps part 1, Odyssey loaded
+command: scripts/run-all --launches 29 --timeout 290
+run folder(s): 20261127-205719-1554653
+duration: 65s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-autodoor-lets-through-or-blocks-by-type-from-every-side-and-rotation (14264 ms, 87590 ticks)
+  PASS doors-sweep-heroncurtaintribal-lets-through-or-blocks-by-type-from-every-side-and-rotation (8724 ms, 87939 ticks)
+  PASS doors-sweep-heroncurtaintribaldouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (8910 ms, 88888 ticks)
+  PASS doors-sweep-heroncurtaintribaltriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (9529 ms, 87225 ticks)
+  PASS doors-sweep-ph-autodoordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (10063 ms, 88267 ticks)
+
+## run-all launch 30, sweeps part 2, Odyssey loaded
+command: scripts/run-all --launches 30 --timeout 290
+run folder(s): 20261127-205831-1568738
+duration: 49s
+scenarios: 5 pass, 0 fail
+  PASS doors-sweep-ph-autodoortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (11027 ms, 87467 ticks)
+  PASS doors-sweep-ph-doordouble-lets-through-or-blocks-by-type-from-every-side-and-rotation (5459 ms, 87530 ticks)
+  PASS doors-sweep-ph-doorjail-lets-through-or-blocks-by-type-from-every-side-and-rotation (5994 ms, 87620 ticks)
+  PASS doors-sweep-ph-doortriple-lets-through-or-blocks-by-type-from-every-side-and-rotation (6485 ms, 87514 ticks)
+  PASS doors-sweep-ph-gatedoublethick-lets-through-or-blocks-by-type-from-every-side-and-rotation (5874 ms, 87313 ticks)
+
+## Windowed screenshot runs (final code)
+
+### Mod list warning, directly (the picture in this folder comes from this run)
+command: scripts/run-scenarios --windowed --game-env WAYLAND_DISPLAY=wayland-0 --save-screenshots docs/verification/1.7 --stage-mod TestRunner/Fixtures/original-doors-expanded --stage-mod TestRunner/Fixtures/deco-doors-expanded --timeout 290 -s screenshot-mod-list-warns-when-the-original-doors-expanded-or-deco-is-also-enabled
+run folder(s): 20261127-211256-1742675
+duration: 23s
+scenarios: 1 pass, 0 fail
+  PASS screenshot-mod-list-warns-when-the-original-doors-expanded-or-deco-is-also-enabled (881 ms, 0 ticks)
+
+### Each door family closed and open, directly (the door pictures in this folder come from this run, cropped with scripts/crop-door-shots)
+command: scripts/run-scenarios --windowed --game-env WAYLAND_DISPLAY=wayland-0 --save-screenshots <scratch folder> --timeout 290 -s screenshot-each-door-family-closed-and-open
+run folder(s): 20261127-211318-1747015
+duration: 36s
+scenarios: 1 pass, 0 fail
+  PASS screenshot-each-door-family-closed-and-open (14493 ms, 10627 ticks)
+
+### Both, through run-all (the second run of each)
+command: scripts/run-all --with-screenshots --launches 31-32 --timeout 290 --game-env WAYLAND_DISPLAY=wayland-0
+run folder(s): 20261127-211427-1759860 20261127-211506-1767146
+duration: 61s
+scenarios: 2 pass, 0 fail
+  PASS screenshot-each-door-family-closed-and-open (11874 ms, 10636 ticks)
+  PASS screenshot-mod-list-warns-when-the-original-doors-expanded-or-deco-is-also-enabled (810 ms, 0 ticks)
+
+### Saved settings, added after the runs above (two game launches, run-all launch 31)
+command: scripts/test-saved-settings --game-env WAYLAND_DISPLAY=wayland-0
+launch 1 duration: 16s, run folder(s): 20261127-215943-2297476
+  PASS settings-log-level-chosen-in-the-settings-window-is-written-to-the-file (499 ms, 0 ticks)
+launch 2 duration: 13s, run folder(s): 20261127-220001-2301139
+  PASS settings-saved-log-level-applies-after-restart (63 ms, 0 ticks)
+with a build whose settings do not save the log level (a planted mutant, not committed):
+  FAIL settings-log-level-chosen-in-the-settings-window-is-written-to-the-file (484 ms, 0 ticks)
+     - the log level written to the file: expected <Debug> but was <>
